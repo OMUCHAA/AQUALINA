@@ -10,8 +10,6 @@
     "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
-    "aos": "^2.3.4",
-    "pinia": "^3.0.4",
     "vue": "^3.5.24",
     "vue-router": "^4.6.4"
   },
@@ -22,5 +20,26 @@
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.19",
     "vite": "^7.2.4"
-  }
+  },
+  "description": "Aqualina Water — pure, safe and refreshing bottled drinking water, refills, dispensers and bulk water supply for homes, offices and events across Nairobi, Kenya.",
+  "main": "postcss.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OMUCHAA/AQUALINA.git"
+  },
+  "keywords": [
+    "aqualina",
+    "bottled water",
+    "water delivery",
+    "water refills",
+    "water dispenser",
+    "Nairobi",
+    "Kenya"
+  ],
+  "author": "Aqualina Water",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/OMUCHAA/AQUALINA/issues"
+  },
+  "homepage": "https://github.com/OMUCHAA/AQUALINA#readme"
 }

@@ -1,136 +1,135 @@
 <template>
-  <section class="w-full">
-    <!-- HERO -->
-    <div class="relative w-full h-[50vh] md:h-[60vh] overflow-hidden">
-      <img
-        :src="hero"
-        alt="Blog"
-        class="w-full h-full object-cover transition-opacity duration-1000 opacity-0"
-        @load="$event.target.classList.remove('opacity-0')"
+  <PageHero
+    eyebrow="Blog & updates"
+    title="Water insights for healthier homes and workplaces"
+    subtitle="Practical guidance on water quality, office hydration, dispensers and getting the most from every delivery."
+    label="Blog & Updates"
+    :image="blogHero"
+    :image-avif="blogHeroAvif"
+  />
+
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="From the Aqualina team"
+        title="Fresh thinking, one glass at a time"
+        lead="Simple, useful reads for anyone who cares about better water at home, at work or on the go."
+        v-reveal
       />
 
-      <div class="absolute inset-0 bg-black/40"></div>
-
-      <div class="absolute inset-0 flex items-center justify-center">
-        <h1
-          class="text-cyan-100 text-5xl md:text-7xl font-bold font-heading transition-all duration-1000"
-          :class="loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+      <div class="mt-12 grid gap-6 lg:grid-cols-12">
+        <!-- Featured post -->
+        <article
+          v-if="posts[0]"
+          v-reveal
+          class="card-glass card-hover group flex flex-col overflow-hidden lg:col-span-7"
         >
-          Our Latest News
-        </h1>
-      </div>
-    </div>
+          <RouterLink :to="`/blog/${posts[0].slug}`" class="relative block aspect-[16/9] overflow-hidden bg-sky-50" :aria-label="`Read ${posts[0].title}`">
+            <img
+              :src="posts[0].image"
+              :alt="posts[0].alt"
+              class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              width="1200"
+              height="800"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-cyan-950/35 via-transparent to-transparent" aria-hidden="true"></div>
+            <span class="absolute left-5 top-5 rounded-full border border-white/50 bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-700 backdrop-blur">
+              Featured
+            </span>
+          </RouterLink>
 
-    <!-- BLOG SECTION -->
-    <section class="bg-gray-50 py-20 px-6 md:px-16 fade-section">
-      <div class="max-w-6xl mx-auto">
-        <!-- TITLE -->
-        <div class="text-center mb-16">
-          <h2 class="text-4xl font-bold text-cyan-900 mb-4 font-heading">
-            Blog & Updates
-          </h2>
-          <p class="text-cyan-800 max-w-2xl mx-auto font-body">
-            Stay updated with the latest news, tips, and insights about clean water and
-            our services.
-          </p>
+          <div class="flex flex-1 flex-col p-6 sm:p-7">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.14em] text-sky-700">
+              <span>{{ posts[0].category }}</span>
+              <span class="h-1 w-1 rounded-full bg-sky-300" aria-hidden="true"></span>
+              <time :datetime="posts[0].dateISO">{{ posts[0].date }}</time>
+              <span class="h-1 w-1 rounded-full bg-sky-300" aria-hidden="true"></span>
+              <span>{{ posts[0].readTime }}</span>
+            </div>
+            <h2 class="mt-3 font-heading text-2xl font-bold leading-snug text-cyan-950 sm:text-3xl">
+              <RouterLink :to="`/blog/${posts[0].slug}`" class="transition hover:text-sky-700">
+                {{ posts[0].title }}
+              </RouterLink>
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {{ posts[0].excerpt }}
+            </p>
+            <RouterLink
+              :to="`/blog/${posts[0].slug}`"
+              class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-700 transition hover:text-sky-800"
+            >
+              Read the article
+              <AppIcon name="arrow-right" class="h-4 w-4" />
+            </RouterLink>
+          </div>
+        </article>
+
+        <!-- Other posts -->
+        <div class="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          <article
+            v-for="(post, index) in posts.slice(1)"
+            :key="post.slug"
+            v-reveal="80 + index * 60"
+            class="card-glass card-hover group flex flex-col overflow-hidden sm:flex-row lg:flex-row"
+          >
+            <RouterLink
+              :to="`/blog/${post.slug}`"
+              class="relative block h-44 shrink-0 overflow-hidden bg-sky-50 sm:w-40 lg:w-44"
+              :aria-label="`Read ${post.title}`"
+            >
+              <img
+                :src="post.image"
+                :alt="post.alt"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </RouterLink>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-sky-700">
+                <span>{{ post.category }}</span>
+                <span class="h-1 w-1 rounded-full bg-sky-300" aria-hidden="true"></span>
+                <span>{{ post.readTime }}</span>
+              </div>
+              <h2 class="mt-2 font-heading text-lg font-semibold leading-snug text-cyan-950">
+                <RouterLink :to="`/blog/${post.slug}`" class="transition hover:text-sky-700">
+                  {{ post.title }}
+                </RouterLink>
+              </h2>
+              <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                {{ post.excerpt }}
+              </p>
+              <RouterLink
+                :to="`/blog/${post.slug}`"
+                class="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-semibold text-sky-700 transition hover:text-sky-800"
+              >
+                Read article
+                <AppIcon name="arrow-right" class="h-3.5 w-3.5" />
+              </RouterLink>
+            </div>
+          </article>
         </div>
       </div>
-    </section>
+    </div>
   </section>
+
+  <CtaBand
+    eyebrow="Thirsty for better water?"
+    title="Put the insights to work in your home or office"
+    text="Order purified bottled water, arrange refills or ask our team to recommend a setup that fits your space."
+  />
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
-import hero from "/src/assets/AboutHero2.webp";
-
-// STATE
-const loaded = ref(false);
-
-// ANIMATIONS
-onMounted(() => {
-  setTimeout(() => {
-    loaded.value = true;
-  }, 200);
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-        }
-      });
-    },
-    { threshold: 0.2 }
-  );
-
-  document.querySelectorAll(".fade-section").forEach((el) => {
-    observer.observe(el);
-  });
-});
+import PageHero from "../ui/PageHero.vue";
+import SectionHeading from "../ui/SectionHeading.vue";
+import CtaBand from "../ui/CtaBand.vue";
+import AppIcon from "../ui/AppIcon.vue";
+import { posts } from "../../data/posts";
+import blogHero from "../../assets/water-hero.webp";
+import blogHeroAvif from "../../assets/water-hero.avif";
 </script>
-
-<style scoped>
-/* SCROLL ANIMATION */
-.fade-section {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: all 1s ease;
-}
-
-.fade-section.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* CARD */
-.card {
-  background: white;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-}
-
-/* IMAGE */
-.img {
-  width: 100%;
-  transition: all 0.7s ease;
-}
-
-.card:hover .img {
-  transform: scale(1.05);
-}
-
-/* CONTENT */
-.content {
-  padding: 1.5rem;
-}
-
-.title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #0f172a;
-}
-
-.desc {
-  color: #4b5563;
-  margin-bottom: 1rem;
-}
-
-/* BUTTON */
-.read-btn {
-  color: #06b6d4;
-  font-weight: 600;
-  transition: all 0.3s;
-}
-
-.read-btn:hover {
-  letter-spacing: 1px;
-}
-</style>

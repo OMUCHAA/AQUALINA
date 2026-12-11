@@ -1,250 +1,146 @@
 <template>
-  <section class="w-full">
-    <!-- HERO SECTION -->
-    <div class="relative h-[45vh] md:h-[55vh] overflow-hidden">
-      <img
-        :src="bg"
-        alt="Our Products"
-        class="w-full h-full object-cover transition-opacity duration-1000 opacity-0"
-        @load="$event.target.classList.remove('opacity-0')"
+  <PageHero
+    eyebrow="Our range"
+    title="Bottled water and services made for everyday life"
+    subtitle="Explore purified drinking water, convenient refills and the support services that keep homes and workplaces flowing."
+    label="Products & Services"
+    image="/page-hero-aqua.webp"
+    image-avif="/page-hero-aqua.avif"
+  />
+
+  <!-- Products -->
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Bottled water & refills"
+        title="Find the right water for your space"
+        lead="Every option is prepared with care and delivered by a team that understands how much reliable water matters."
+        v-reveal
       />
 
-      <div class="absolute inset-0 bg-black/40"></div>
-
-      <div class="absolute inset-0 flex items-center justify-center">
-        <h1
-          class="text-cyan-100 text-5xl md:text-7xl font-bold font-heading transition-all duration-1000"
-          :class="loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-        >
-          Services
-        </h1>
-      </div>
-    </div>
-
-    <!--Our Products Section -->
-    <section ref="sections" class="fade-section py-16 bg-gray-50">
-      <div class="container mx-auto px-6">
-        <!-- Products Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 font-body">
-          <div
-            class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
-          >
-            <img
-              src="../../assets/premium-squoosh.webp"
-              class="transition-opacity duration-1000 opacity-0"
-              @load="$event.target.classList.remove('opacity-0')"
-              alt=""
-            />
-            <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-xl font-semibold mb-2 text-gray-800">
-                Premium Fresh water Supply
-              </h3>
-              <p class="text-gray-600 mb-4 flex-1">
-                Classic water aqualina branded bottled water supply. We package and sell
-                high-end water as a lifestyle and consumer product.
-              </p>
-              <a
-                href="https://wa.me/254780818238"
-                target="_blank"
-                class="bg-cyan-500 text-white px-4 py-2 rounded hover:bg-cyan-600 transition mt-auto w-2/5 text-center"
-              >
-                <button>Order Now</button>
-              </a>
-            </div>
-          </div>
-          <!-- Refills -->
-          <div
-            class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
-          >
-            <img
-              src="../../assets/Refills-squoosh.webp"
-              class="transition-opacity duration-1000 opacity-0"
-              @load="$event.target.classList.remove('opacity-0')"
-              alt="Dispencer"
-            />
-            <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-xl font-semibold mb-2 text-gray-800">
-                Fresh Water Refills
-              </h3>
-              <p class="text-gray-600 mb-4 flex-1">
-                We sell this clean drinking water to customers and local businesses who
-                bring their own reusable containers, like 20-liter jerrycans or 10-liter
-                bottles, often using automated dispensers
-              </p>
-              <a
-                href="https://wa.me/254780818238"
-                target="_blank"
-                class="bg-cyan-500 text-white px-4 py-2 rounded hover:bg-cyan-600 transition mt-auto w-2/5 text-center"
-              >
-                <button>Order Now</button>
-              </a>
-            </div>
-          </div>
-
-          <!-- Empty Bottles -->
-          <div
-            class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
-          >
-            <img
-              src="/src/assets/empty-squoosh.webp"
-              class="transition-opacity duration-1000 opacity-0"
-              @load="$event.target.classList.remove('opacity-0')"
-              alt="Disposable Cups"
-            />
-            <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-xl font-semibold mb-2 text-gray-800">
-                Empty Water Bottles
-              </h3>
-              <p class="text-gray-600 mb-4 flex-1">
-                Single-Use Small Scale PET Bottles: These range from small 300ml, 500ml,
-                and 1.5-litre sizes up to larger 5-litre and 10-litre kitchen dispenser
-                jars. These are generally sold in huge bulk quantities to packaging lines.
-              </p>
-              <a
-                href="https://wa.me/254780818238"
-                target="_blank"
-                class="bg-cyan-500 text-white px-4 py-2 rounded hover:bg-cyan-600 transition mt-auto w-2/5 text-center"
-              >
-                <button>Order Now</button>
-              </a>
-            </div>
-          </div>
-          <!-- plain bottled water -->
-          <div
-            class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
-          >
-            <img
-              src="/src/assets/plains-squoosh.webp"
-              class="transition-opacity duration-1000 opacity-0"
-              @load="$event.target.classList.remove('opacity-0')"
-              alt="Disposable Cups"
-            />
-            <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-xl font-semibold mb-2 text-gray-800">
-                Plain bottled Fresh water
-              </h3>
-              <p class="text-gray-600 mb-4 flex-1">
-                A plain bottled fresh water service bridges the gap between affordable
-                local refill stations and high-end luxury waters
-              </p>
-              <a
-                href="https://wa.me/254780818238"
-                target="_blank"
-                class="bg-cyan-500 text-white px-4 py-2 rounded hover:bg-cyan-600 transition mt-auto w-2/5 text-center"
-              >
-                <button>Order Now</button>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <div class="bg-gray-100 py-16 fade-section" ref="cta">
-      <div class="container mx-auto px-6 text-center font-body">
-        <h2 class="text-3xl font-bold text-cyan-900 mb-4">
-          Need Help Choosing the Right Product?
-        </h2>
-        <p class="text-cyan-900 mb-6">
-          Our team is ready to help you find the perfect water solution.
-        </p>
-        <router-link
-          to="/contact"
-          class="bg-cyan-500 text-white px-6 py-3 rounded-lg hover:bg-cyan-600 transition transform hover:scale-105"
-        >
-          Contact Us
-        </router-link>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <ProductCard
+          v-for="(product, index) in products"
+          :key="product.slug"
+          :product="product"
+          v-reveal="index * 70"
+        />
       </div>
     </div>
   </section>
+
+  <!-- Services -->
+  <section class="aqua-mesh section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Support services"
+        title="More than a bottle of water"
+        lead="From dispensing to servicing and bulk supply, Aqualina helps keep water flowing smoothly in your space."
+        v-reveal
+      />
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <article
+          v-for="(service, index) in services"
+          :key="service.title"
+          v-reveal="index * 80"
+          class="card-glass card-hover p-7"
+        >
+          <div
+            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-400 text-white shadow-lg shadow-sky-500/25"
+          >
+            <AppIcon :name="service.icon" class="h-6 w-6" />
+          </div>
+          <h3 class="mt-5 font-heading text-lg font-semibold text-cyan-950">{{ service.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ service.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Help -->
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div v-reveal class="glass rounded-3xl p-7 lg:col-span-2">
+          <span class="section-eyebrow">
+            <AppIcon name="support" class="h-3.5 w-3.5 text-sky-500" />
+            Not sure what you need?
+          </span>
+          <h2 class="mt-4 font-heading text-2xl font-bold text-cyan-950 sm:text-3xl">
+            Tell us how you use water. We will help you choose.
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            Team size, delivery frequency, storage space and the way you like to dispense water all
+            shape the best solution. Our team can recommend a practical mix of bottled water,
+            refills and dispenser support — with clear pricing before you commit.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <RouterLink to="/contact" class="btn-primary">
+              Ask for a recommendation
+              <AppIcon name="arrow-right" class="h-4 w-4" />
+            </RouterLink>
+            <RouterLink to="/order" class="btn-secondary">Order water</RouterLink>
+          </div>
+        </div>
+
+        <div v-reveal="80" class="rounded-3xl bg-cyan-950 p-7 text-white shadow-xl shadow-cyan-950/20">
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-cyan-200">
+            <AppIcon name="calendar" class="h-6 w-6" />
+          </div>
+          <h2 class="mt-5 font-heading text-xl font-semibold text-white">Sizes & availability</h2>
+          <p class="mt-2 text-sm leading-relaxed text-cyan-100/75">
+            We supply 300ml, 500ml, 1.5-litre and 5-litre bottles, plus 10-litre and 20-litre refill
+            containers. Let us confirm current availability for your preferred option.
+          </p>
+          <a href="tel:+254780818238" class="btn-white mt-6 w-full">
+            <AppIcon name="phone" class="h-4 w-4" />
+            Call our team
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Ready when you are"
+    title="Stock up on water that tastes as fresh as it looks"
+    text="Place an order for your home, office or event, and we will take care of the rest."
+  />
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import PageHero from "../ui/PageHero.vue";
+import SectionHeading from "../ui/SectionHeading.vue";
+import ProductCard from "../ui/ProductCard.vue";
+import CtaBand from "../ui/CtaBand.vue";
+import AppIcon from "../ui/AppIcon.vue";
+import { products } from "../../data/products";
 
-// IMAGES
-import bg from "/src/assets/bg.webp";
-import bottle from "/src/assets/aqualina-bottle1.webp";
-import dispenser2 from "/src/assets/dispencer2.jpg";
-import servicing from "/src/assets/servicing.png";
-
-// STATE
-const loaded = ref(false);
-
-onMounted(() => {
-  // HERO ANIMATION
-  setTimeout(() => {
-    loaded.value = true;
-  }, 200);
-
-  // SCROLL ANIMATION
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-        }
-      });
-    },
-    { threshold: 0.2 }
-  );
-
-  document.querySelectorAll(".fade-section").forEach((el) => {
-    observer.observe(el);
-  });
-});
+const services = [
+  {
+    title: "Water dispensing",
+    description:
+      "Bottled and refill-based dispensing options for homes, offices, hotels and events.",
+    icon: "droplet",
+  },
+  {
+    title: "Cooler servicing",
+    description:
+      "Cleaning and maintenance support to keep dispensers hygienic and performing at their best.",
+    icon: "wrench",
+  },
+  {
+    title: "Bulk water supply",
+    description:
+      "Reliable bulk water for offices, institutions and larger events, planned around your schedule.",
+    icon: "building",
+  },
+  {
+    title: "Disposable cups",
+    description:
+      "Hygienic disposable cups for meetings, hospitality and events, supplied alongside your order.",
+    icon: "cup",
+  },
+];
 </script>
-
-<style scoped>
-/* SECTION ANIMATION */
-.fade-section {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: all 1s ease;
-}
-
-.fade-section.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* CARD */
-.card {
-  background: white;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-}
-
-/* IMAGE */
-.img {
-  width: 100%;
-  transition: all 0.7s ease;
-}
-
-.card:hover .img {
-  transform: scale(1.05);
-}
-
-/* CONTENT */
-.content {
-  padding: 1.5rem;
-}
-
-.title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-.desc {
-  color: #4b5563;
-}
-</style>

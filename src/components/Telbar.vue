@@ -1,50 +1,43 @@
 <template>
-  <!-- Top Contact Bar -->
-  <div class="bg-sky-700 text-white text-sm font-body">
-    <div
-      class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center px-4 py-6 gap-2"
-    >
-      <div class="flex flex-wrap items-center justify-center gap-1">
-        <!-- Left Side -->
-        <div class="sm:flex flex-wrap gap-4 items-center hidden">
-          <a
-            href="tel:+254780818238"
-            class="flex items-center gap-1 hover:text-cyan-300 transition font-bold"
-          >
-            <i class="fa-solid fa-phone-flip"></i> +254 780818238
-          </a>
-          <a
-            href="tel:+254780818238"
-            class="flex items-center gap-1 hover:text-cyan-300 transition font-bold"
-          >
-            +254 780818238
-          </a>
-        </div>
-
-        <!-- Email -->
-        <div class="text-center md:ml-10">
-          <a
-            href="mailto:info@aqualina.co.ke"
-            class="flex items-center hover:text-cyan-300 transition"
-          >
-            <i class="fa-solid fa-envelope"></i> info@aqualina.co.ke
-          </a>
-        </div>
+  <div class="relative z-40 bg-gradient-to-r from-sky-800 via-sky-700 to-cyan-700 text-white">
+    <div class="container-page flex min-h-[38px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1.5 text-[12px] sm:text-[13px]">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a
+          href="tel:+254780818238"
+          class="inline-flex items-center gap-2 font-medium transition hover:text-cyan-200"
+        >
+          <AppIcon name="phone" class="h-3.5 w-3.5 text-cyan-200" />
+          <span>+254 780 818 238</span>
+        </a>
+        <a
+          href="mailto:info@aqualina.co.ke"
+          class="inline-flex items-center gap-2 text-cyan-50/90 transition hover:text-cyan-200"
+        >
+          <AppIcon name="mail" class="h-3.5 w-3.5 text-cyan-200" />
+          <span>info@aqualina.co.ke</span>
+        </a>
       </div>
 
-      <!-- Right Side -->
-      <div class="flex gap-4 items-center">
-        <a href="#" class="hover:text-cyan-300 transition"
-          ><i class="fa-brands fa-x-twitter"></i
-        ></a>
-        <a href="#" class="hover:text-cyan-300 transition"
-          ><i class="fa-brands fa-tiktok"></i
-        ></a>
-        <a href="#" class="hover:text-cyan-300 transition"
-          ><i class="fa-brands fa-instagram"></i
-        ></a>
+      <div class="hidden items-center gap-5 sm:flex">
+        <span class="inline-flex items-center gap-1.5 text-cyan-50/90">
+          <AppIcon name="clock" class="h-3.5 w-3.5 text-cyan-200" />
+          Mon – Sat, 8am – 6pm
+        </span>
+        <span class="h-3 w-px bg-white/25" aria-hidden="true"></span>
+        <a
+          href="https://wa.me/254780818238"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-medium text-white transition hover:text-cyan-200"
+        >
+          <AppIcon name="whatsapp" class="h-3.5 w-3.5" />
+          WhatsApp us
+        </a>
       </div>
     </div>
   </div>
 </template>
-<script setup></script>
+
+<script setup>
+import AppIcon from "./ui/AppIcon.vue";
+</script>
