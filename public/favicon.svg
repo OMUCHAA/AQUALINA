@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aqualina">
+  <defs>
+    <linearGradient id="aqualina-bg" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8" />
+      <stop offset="0.48" stop-color="#0284c7" />
+      <stop offset="1" stop-color="#075985" />
+    </linearGradient>
+    <radialGradient id="aqualina-glow" cx="14" cy="10" r="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bae6fd" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#bae6fd" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#aqualina-bg)" />
+  <rect width="64" height="64" fill="url(#aqualina-glow)" />
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.6 48.2 18.9 15.4l10.3 32.8" stroke-width="7" />
+    <path d="M12.7 37.3h12.4" stroke-width="6.4" />
+    <circle cx="45.7" cy="36.9" r="9.1" stroke-width="7" />
+    <path d="M54.8 27.8v25" stroke-width="7" />
+  </g>
+</svg>

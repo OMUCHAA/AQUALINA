@@ -3,6 +3,7 @@
     <picture>
       <source v-if="imageAvif" :srcset="imageAvif" type="image/avif" />
       <img
+        v-image-load.quiet
         :src="image"
         alt=""
         class="absolute inset-0 h-full w-full object-cover object-center"

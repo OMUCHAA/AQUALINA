@@ -26,12 +26,13 @@
         >
           <RouterLink :to="`/blog/${posts[0].slug}`" class="relative block aspect-[16/9] overflow-hidden bg-sky-50" :aria-label="`Read ${posts[0].title}`">
             <img
+              v-image-load
               :src="posts[0].image"
               :alt="posts[0].alt"
               class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               width="1200"
               height="800"
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-cyan-950/35 via-transparent to-transparent" aria-hidden="true"></div>
@@ -80,6 +81,7 @@
               :aria-label="`Read ${post.title}`"
             >
               <img
+                v-image-load
                 :src="post.image"
                 :alt="post.alt"
                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

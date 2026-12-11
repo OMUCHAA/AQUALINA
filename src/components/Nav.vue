@@ -10,11 +10,15 @@
         aria-label="Aqualina Water home"
       >
         <img
+          v-image-load
           src="/aqualina-logo.webp"
           alt="Aqualina purified drinking water"
           width="520"
           height="208"
           class="h-12 w-auto sm:h-14 lg:h-16"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
         />
       </RouterLink>
 

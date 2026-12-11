@@ -3,6 +3,7 @@ import "./style.css";
 import App from "./App.vue";
 import router from "./routes";
 import reveal from "./directives/reveal";
+import imageLoad from "./directives/image-load";
 
 // If a lazy-loaded route chunk fails (usually because a new deployment replaced
 // the old hashed files), reload once so the visitor gets the current build
@@ -26,4 +27,8 @@ window.addEventListener("vite:preloadError", (event) => {
   window.location.reload();
 });
 
-createApp(App).directive("reveal", reveal).use(router).mount("#app");
+createApp(App)
+  .directive("reveal", reveal)
+  .directive("image-load", imageLoad)
+  .use(router)
+  .mount("#app");

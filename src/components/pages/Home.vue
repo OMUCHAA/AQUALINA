@@ -18,6 +18,7 @@
           ></div>
           <div class="glass relative overflow-hidden rounded-[2rem] p-2.5">
             <img
+              v-image-load
               src="../../assets/500ml.webp"
               alt="Aqualina 500ml purified drinking water bottle"
               class="h-auto w-full max-w-[360px] rounded-[1.6rem] object-cover"

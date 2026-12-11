@@ -33,6 +33,7 @@
 
           <div class="glass mt-6 overflow-hidden rounded-[2rem] p-2.5">
             <img
+              v-image-load
               :src="post.image"
               :alt="post.alt"
               class="aspect-[16/9] h-auto w-full rounded-[1.6rem] object-cover"

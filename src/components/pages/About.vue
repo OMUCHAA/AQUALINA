@@ -22,6 +22,7 @@
           <div class="lg:sticky lg:top-28">
             <div class="glass overflow-hidden rounded-[2rem] p-2.5">
               <img
+                v-image-load
                 :src="storyImg"
                 alt="Aqualina purified drinking water bottle"
                 class="h-auto w-full rounded-[1.6rem]"

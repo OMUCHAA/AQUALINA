@@ -3,6 +3,7 @@
     <picture>
       <source srcset="/page-hero-aqua.avif" type="image/avif" />
       <img
+        v-image-load.quiet
         src="/page-hero-aqua.webp"
         alt=""
         class="absolute inset-0 h-full w-full object-cover"
@@ -123,6 +124,7 @@
                 type="image/avif"
               />
               <img
+                v-image-load.quiet
                 src="/hero-bottle.webp"
                 alt="Aqualina bottled purified drinking water"
                 width="900"

@@ -191,6 +191,7 @@
           <div class="card-glass overflow-hidden">
             <div class="relative aspect-[16/10] overflow-hidden bg-sky-50">
               <img
+                v-image-load
                 :src="selectedProduct.image"
                 :alt="selectedProduct.alt"
                 class="h-full w-full object-cover"
