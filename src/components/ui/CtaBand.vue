@@ -11,6 +11,8 @@
           src="/page-hero-aqua.webp"
           alt=""
           class="absolute inset-0 h-full w-full object-cover opacity-40"
+          width="1280"
+          height="797"
           loading="lazy"
           decoding="async"
           aria-hidden="true"

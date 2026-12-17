@@ -61,6 +61,7 @@ function showFallback(el, state) {
   el.removeAttribute("srcset");
   el.removeAttribute("sizes");
   el.setAttribute("src", FALLBACK_IMAGE);
+  state.src = FALLBACK_IMAGE;
 }
 
 function prepare(el, state) {

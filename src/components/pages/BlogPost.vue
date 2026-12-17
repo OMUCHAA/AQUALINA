@@ -9,6 +9,8 @@
       parent-to="/blog"
       :image="postHero"
       :image-avif="postHeroAvif"
+      :image-width="1600"
+      :image-height="1370"
     />
 
     <article class="section-pad bg-white">

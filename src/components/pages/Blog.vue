@@ -6,6 +6,8 @@
     label="Blog & Updates"
     :image="blogHero"
     :image-avif="blogHeroAvif"
+    :image-width="1600"
+    :image-height="1370"
   />
 
   <section class="section-pad bg-white">

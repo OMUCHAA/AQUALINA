@@ -7,6 +7,8 @@
         :src="image"
         alt=""
         class="absolute inset-0 h-full w-full object-cover object-center"
+        :width="imageWidth"
+        :height="imageHeight"
         loading="eager"
         fetchpriority="high"
         decoding="async"
@@ -96,6 +98,14 @@ defineProps({
   imageAvif: {
     type: String,
     default: "",
+  },
+  imageWidth: {
+    type: [Number, String],
+    default: 1280,
+  },
+  imageHeight: {
+    type: [Number, String],
+    default: 797,
   },
   parentLabel: {
     type: String,

@@ -351,7 +351,6 @@
 
   img.img-loading-quiet {
     background: transparent;
-    animation: none;
   }
 
   img.img-loaded {
