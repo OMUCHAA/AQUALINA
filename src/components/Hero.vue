@@ -8,9 +8,16 @@
       class="pointer-events-none absolute inset-0 lg:hidden"
       aria-hidden="true"
       style="
-        background:
-          radial-gradient(48rem 30rem at 12% 0%, rgba(14, 165, 233, 0.28), transparent 62%),
-          radial-gradient(40rem 26rem at 92% 98%, rgba(34, 211, 238, 0.18), transparent 64%);
+        background: radial-gradient(
+            48rem 30rem at 12% 0%,
+            rgba(14, 165, 233, 0.28),
+            transparent 62%
+          ),
+          radial-gradient(
+            40rem 26rem at 92% 98%,
+            rgba(34, 211, 238, 0.18),
+            transparent 64%
+          );
       "
     ></div>
 
@@ -20,15 +27,15 @@
         class="max-w-[30rem] pb-8 pt-9 text-left sm:pb-10 sm:pt-12 lg:max-w-[26rem] lg:py-0 xl:max-w-[28rem] 2xl:max-w-[30rem]"
       >
         <span
-          class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-100 shadow-lg shadow-cyan-950/20 backdrop-blur-md"
+          class="animate-fade-up inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-100 shadow-lg shadow-cyan-950/20 backdrop-blur-md sm:gap-2 sm:px-4 sm:text-[11px] sm:tracking-[0.22em]"
         >
-          <AppIcon name="droplet" class="h-3.5 w-3.5 text-cyan-300" />
+          <AppIcon name="droplet" class="h-3.5 w-3.5 shrink-0 text-cyan-300" />
           Aqualina · Purified drinking water
         </span>
 
         <h1
           id="hero-heading"
-          class="animate-fade-up animation-delay-150 mt-4 font-heading text-[2.3rem] font-extrabold leading-[1.05] tracking-tight text-white sm:mt-5 sm:text-[2.9rem] lg:mt-4 lg:text-[2.55rem] xl:mt-5 xl:text-[3.15rem] 2xl:text-[3.45rem]"
+          class="animate-fade-up animation-delay-150 mt-4 font-heading text-[2.3rem] font-extrabold leading-[1.05] tracking-tight text-white sm:mt-5 sm:text-[2.9rem] lg:mt-4 lg:text-[2.55rem] xl:mt-5 xl:text-[3.15rem] 2xl:text-[3.3rem]"
         >
           Pure, safe &amp;
           <span
@@ -40,31 +47,38 @@
         </h1>
 
         <p
-          class="animate-fade-up animation-delay-300 mt-4 max-w-xl text-sm leading-relaxed text-cyan-50/90 [text-shadow:0_1px_14px_rgba(2,20,38,0.4)] sm:mt-5 sm:text-base lg:mt-4 lg:text-[15px] xl:mt-5 xl:text-lg"
+          class="animate-fade-up animation-delay-300 mt-4 max-w-xl text-sm leading-relaxed text-cyan-50/95 [text-shadow:0_1px_14px_rgba(2,20,38,0.45)] sm:mt-5 sm:text-base lg:mt-4 lg:text-[15px] xl:mt-5 xl:text-lg"
         >
           Premium bottled drinking water for homes, offices and businesses — purified,
           sealed and delivered across Nairobi with care.
         </p>
 
         <div
-          class="animate-fade-up animation-delay-450 mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3 lg:mt-5 xl:mt-7"
+          class="animate-fade-up animation-delay-450 mt-5 flex flex-wrap gap-2 sm:mt-7 sm:gap-3 lg:mt-5 xl:mt-7"
         >
-          <RouterLink to="/products" class="btn-white !px-5 !py-2.5 text-[13px] sm:!px-6 sm:!py-3 sm:text-sm">
+          <RouterLink
+            to="/products"
+            class="btn-white !px-4 !py-2.5 text-[13px] sm:!px-6 sm:!py-3 sm:text-sm"
+          >
             Explore our products
             <AppIcon name="arrow-right" class="h-4 w-4" />
           </RouterLink>
           <RouterLink
             to="/order"
-            class="btn-ghost border border-white/35 bg-white/10 !px-5 !py-2.5 text-[13px] backdrop-blur-md hover:bg-white/20 sm:!px-6 sm:!py-3 sm:text-sm"
+            class="btn-ghost border border-white/35 bg-white/10 !px-4 !py-2.5 text-[13px] backdrop-blur-md hover:bg-white/20 sm:!px-6 sm:!py-3 sm:text-sm"
           >
             Order water
           </RouterLink>
         </div>
 
         <ul
-          class="animate-fade-up animation-delay-450 mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-cyan-50/90 sm:mt-7 sm:gap-x-5 sm:text-sm lg:mt-4 lg:gap-x-3.5 lg:text-[12.5px] xl:mt-6 xl:gap-x-5 xl:text-sm"
+          class="animate-fade-up animation-delay-450 mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-cyan-50/95 sm:mt-7 sm:gap-x-5 sm:text-sm lg:mt-4 lg:gap-x-3.5 lg:text-[12.5px] xl:mt-6 xl:gap-x-5 xl:text-sm"
         >
-          <li v-for="item in trustPoints" :key="item" class="inline-flex items-center gap-1.5 sm:gap-2">
+          <li
+            v-for="item in trustPoints"
+            :key="item"
+            class="inline-flex items-center gap-1.5 sm:gap-2"
+          >
             <span
               class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-400/20 text-cyan-200"
             >
@@ -94,10 +108,10 @@
 
     <!-- Carousel: in-flow card on small screens, full-bleed backdrop on desktop -->
     <div
-      class="hero-carousel relative z-10 mx-auto w-full max-w-3xl px-4 pb-9 sm:px-6 sm:pb-11 lg:absolute lg:inset-0 lg:z-0 lg:m-0 lg:max-w-none lg:p-0"
+      class="hero-carousel relative z-10 mx-auto w-full max-w-3xl px-4 pb-9 sm:px-6 sm:pb-11 md:absolute md:inset-0 md:z-0 md:m-0 md:max-w-none md:p-0"
     >
       <div
-        class="hero-stage relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/15 shadow-[0_28px_70px_-30px_rgba(2,20,38,0.85)] sm:aspect-[2/1] lg:aspect-auto lg:h-full lg:rounded-none lg:border-0 lg:shadow-none"
+        class="hero-stage relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/15 shadow-[0_28px_70px_-30px_rgba(2,20,38,0.85)] sm:aspect-[2/1] md:aspect-auto md:h-full md:rounded-none md:border-0 md:shadow-none"
         role="region"
         aria-roledescription="carousel"
         aria-label="Aqualina bottled drinking water collection"
@@ -106,7 +120,10 @@
           v-for="(slide, index) in slides"
           :key="slide.id"
           class="hero-slide"
-          :class="{ 'is-active': index === activeIndex, 'is-leaving': index === leavingIndex }"
+          :class="{
+            'is-active': index === activeIndex,
+            'is-leaving': index === leavingIndex,
+          }"
           role="group"
           aria-roledescription="slide"
           :aria-label="`${index + 1} of ${slides.length}`"
@@ -131,7 +148,7 @@
         </div>
 
         <!-- Desktop readability overlay (keeps the bottles on the right untouched) -->
-        <div class="hero-overlay hidden lg:block" aria-hidden="true"></div>
+        <div class="hero-overlay hidden md:block" aria-hidden="true"></div>
 
         <!-- Desktop bottom fade into the next section -->
         <div
@@ -142,7 +159,7 @@
 
       <!-- Carousel indicators -->
       <div
-        class="mt-3.5 flex items-center justify-center gap-0.5 lg:absolute lg:bottom-5 lg:right-6 lg:z-30 lg:mt-0 lg:gap-1 lg:rounded-full lg:border lg:border-white/25 lg:bg-cyan-950/50 lg:p-2 lg:backdrop-blur-md xl:bottom-6 xl:right-8"
+        class="mt-3.5 flex items-center justify-center gap-0.5 lg:absolute lg:bottom-5 lg:left-1/2 lg:z-30 lg:mt-0 lg:-translate-x-1/2 lg:gap-1 lg:rounded-full lg:border lg:border-white/25 lg:bg-cyan-950/50 lg:p-2 lg:backdrop-blur-md xl:bottom-6"
       >
         <button
           v-for="(slide, index) in slides"
@@ -179,7 +196,8 @@ import AppIcon from "./ui/AppIcon.vue";
 
 const SLIDE_INTERVAL = 7000;
 const FADE_DURATION = 1500;
-const HERO_SIZES = "(min-width: 1024px) 100vw, (min-width: 768px) 720px, calc(100vw - 2rem)";
+const HERO_SIZES =
+  "(min-width: 1024px) 100vw, (min-width: 768px) 720px, calc(100vw - 2rem)";
 
 const webpSrcset = (n) =>
   `/hero${n}-800.webp 800w, /hero${n}-1280.webp 1280w, /hero${n}.webp 1774w`;
@@ -207,7 +225,8 @@ const slides = [
     png: "/hero3.png",
     srcset: webpSrcset(3),
     sizes: HERO_SIZES,
-    alt: "Aqualina bottled drinking water in 600ml, 1500ml and 500ml bottles with a water splash",
+    alt:
+      "Aqualina bottled drinking water in 600ml, 1500ml and 500ml bottles with a water splash",
   },
   {
     id: "hero-4",
@@ -323,6 +342,8 @@ const advanceSlide = () => {
 const selectSlide = (index) => {
   if (index === activeIndex.value || !isSlideReady(index)) return;
   goToSlide(index);
+  // Give a manually selected slide a full interval before auto-advancing.
+  startTimer();
 };
 
 const startTimer = () => {
@@ -406,15 +427,27 @@ onBeforeUnmount(() => {
   inset: 0;
   z-index: 10;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(2, 20, 38, 0.94) 0%,
-    rgba(2, 28, 52, 0.9) 28%,
-    rgba(3, 38, 70, 0.84) 40%,
-    rgba(3, 44, 82, 0.76) 45%,
-    rgba(4, 52, 92, 0.36) 48.5%,
-    rgba(4, 52, 92, 0.1) 51.5%,
-    rgba(4, 52, 92, 0) 54%
-  );
+  /* Layered radial + linear falloff: keeps the copy area deep enough for
+     contrast while dissolving gradually into the artwork on the right. */
+  background: radial-gradient(
+      78% 135% at 6% 48%,
+      rgba(2, 18, 34, 0.94) 0%,
+      rgba(2, 22, 40, 0.9) 32%,
+      rgba(2, 26, 48, 0.82) 46%,
+      rgba(3, 30, 56, 0.67) 56%,
+      rgba(4, 38, 70, 0.45) 66%,
+      rgba(4, 46, 82, 0.22) 76%,
+      rgba(4, 52, 92, 0.06) 86%,
+      transparent 94%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(2, 18, 34, 0.42) 0%,
+      rgba(2, 22, 40, 0.3) 28%,
+      rgba(2, 26, 48, 0.2) 40%,
+      rgba(2, 28, 52, 0.09) 50%,
+      rgba(2, 30, 54, 0.03) 60%,
+      transparent 70%
+    );
 }
 </style>
